@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tomy Adista Sanjaya | Bang Coding Portfolio</title>
+    <meta name="description" content="Portofolio digital Tomy Adista Sanjaya (Bang Coding). Edukator Teknologi, Spesialis Robotika & AI, dan Web Developer.">
+    <meta name="author" content="Tomy Adista Sanjaya">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3b82f6',
+                        darkBg: '#0f172a',
+                        lightBg: '#f8fafc'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #1d4ed8;
+        }
+
+        html {
+            scroll-padding-top: 5.5rem;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            width: 100%;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+
+        .viewport-wrapper {
+            overflow-x: hidden;
+            width: 100%;
+            position: relative;
+        }
+
+        /* Keamanan Anti-Maling Sederhana */
+        .anti-maling {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        /* Hardware acceleration untuk animasi super smooth */
+        .hw-accelerate {
+            transform: translateZ(0);
+            backface-visibility: hidden;
+            perspective: 1000px;
+            will-change: transform, opacity;
+        }
+
+        /* Pro Glassmorphism: Dinamis untuk Terang & Gelap */
+        .glass {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(16px) saturate(150%);
+            -webkit-backdrop-filter: blur(16px) saturate(150%);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+            transition: background 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+        }
+        
+        .dark .glass {
+            background: rgba(30, 41, 59, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #60a5fa, #3b82f6, #93c5fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Premium Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+            transition: all 0.5s ease;
+            z-index: -1;
+        }
+
+        .btn-primary:hover::after {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) translateZ(0);
+            box-shadow: 0 12px 25px rgba(59, 130, 246, 0.5);
+        }
+
+        @keyframes softPulse {
+            0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(59, 130, 246, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+        }
+        .animate-soft-pulse {
+            animation: softPulse 2.5s infinite;
+        }
+
+        .detail-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            will-change: transform, box-shadow;
+        }
+        .detail-card:hover {
+            transform: translateY(-8px) translateZ(0);
+            border-color: rgba(59, 130, 246, 0.5);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1), inset 0 0 20px rgba(59, 130, 246, 0.05);
+        }
+        .dark .detail-card:hover {
+            background: rgba(30, 41, 59, 0.85);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3), inset 0 0 20px rgba(59, 130, 246, 0.05);
+        }
+
+        .type-cursor {
+            animation: blink 1s step-end infinite;
+            border-right: 3px solid var(--primary);
+            padding-right: 2px;
+        }
+        @keyframes blink { 50% { border-color: transparent; } }
+
+        @keyframes float {
+            0% { transform: translateY(0px) translateZ(0); }
+            50% { transform: translateY(-12px) translateZ(0); }
+            100% { transform: translateY(0px) translateZ(0); }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg) scale(1) translateZ(0); }
+            50% { transform: rotate(180deg) scale(1.1) translateZ(0); }
+            to { transform: rotate(360deg) scale(1) translateZ(0); }
+        }
+        .animate-spin-slow {
+            animation: spinSlow 25s linear infinite;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        .dark ::-webkit-scrollbar-track { background: var(--bg-dark); }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        .dark ::-webkit-scrollbar-thumb { background: #334155; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+        /* Layar Loading Interaktif */
+        .loading-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: #0f172a; 
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.8s;
+        }
+
+        #mobile-menu {
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            will-change: max-height, opacity;
+        }
+        #mobile-menu.active {
+            max-height: 450px;
+            opacity: 1;
+        }
+
+        .nav-link.active {
+            color: #3b82f6;
+            position: relative;
+            font-weight: 700;
+        }
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 3px;
+            background: #3b82f6;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .iframe-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            border-radius: inherit;
+        }
+
+        /* Custom Form Select */
+        select {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1em;
+        }
+        select option {
+            background-color: white;
+            color: #0f172a;
+        }
+        .dark select option {
+            background-color: #0f172a;
+            color: white;
+        }
+        
+        /* Animasi smooth untuk form "Lainnya" */
+        #containerLainnya {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: max-height, opacity, margin-top;
+        }
+        #containerLainnya.show {
+            max-height: 100px;
+            opacity: 1;
+            margin-top: 0.75rem;
+        }
+
+        /* Styling Timeline Step-by-Step */
+        .timeline-step::before {
+            content: '';
+            position: absolute;
+            top: 24px;
+            bottom: -24px;
+            left: 11px;
+            width: 2px;
+            background: rgba(59, 130, 246, 0.3);
+            z-index: 0;
+        }
+        .timeline-step:last-child::before {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 selection:bg-blue-500/30 selection:text-blue-900 dark:selection:text-blue-200">
+
+    <div class="loading-screen anti-maling" id="loading">
+        <div id="loader-spinner" class="text-center transition-all duration-500">
+            <div class="w-16 h-16 border-4 border-slate-700 border-t-blue-500 rounded-full animate-spin mx-auto mb-4 shadow-[0_0_20px_rgba(59,130,246,0.6)] hw-accelerate"></div>
+            <p class="text-blue-400 font-bold tracking-[0.25em] uppercase text-xs animate-pulse">Menyiapkan AI...</p>
+        </div>
+        
+        <div id="enter-wrapper" class="hidden text-center opacity-0 transform translate-y-4 transition-all duration-700">
+            <div class="w-20 h-20 bg-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-6 shadow-[0_0_30px_rgba(59,130,246,0.5)] animate-pulse">
+                <i class="fas fa-robot text-4xl text-blue-400"></i>
+            </div>
+            <h2 class="text-white text-2xl md:text-3xl font-black tracking-tight mb-2">Workspace Siap!</h2>
+            <p class="text-gray-400 text-sm mb-8">Nyalakan suara media untuk sapaan asisten virtual.</p>
+            <button id="btnEnter" class="btn-primary px-8 py-4 rounded-full text-white font-bold tracking-widest uppercase text-sm shadow-[0_10px_30px_rgba(59,130,246,0.5)] hover:scale-105 transition-all flex items-center gap-3 mx-auto">
+                Masuk Web <i class="fas fa-door-open"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="viewport-wrapper">
+
+        <nav class="fixed w-full z-50 glass border-b border-black/5 dark:border-white/5 transition-all duration-400 hw-accelerate anti-maling" id="navbar">
+            <div class="container mx-auto px-4 md:px-6 py-4 flex justify-between items-center max-w-screen-2xl">
+                <a href="#home" class="text-xl md:text-2xl font-black tracking-tighter hover:scale-105 transition duration-300 text-slate-900 dark:text-white">
+                    BANG<span class="text-blue-500">CODING</span><span class="text-blue-500 text-3xl leading-none">.</span>
+                </a>
+                
+                <div class="hidden lg:flex space-x-8 text-sm font-semibold">
+                    <a href="#home" class="nav-link text-slate-600 dark:text-gray-300 hover:text-blue-500 dark:hover:text-blue-400 transition pb-1">Beranda</a>
+                    <a href="#about" class="nav-link text-slate-600 dark:text-gray-300 hover:text-blue-500 dark:hover:text-blue-400 transition pb-1">Profil</a>
+                    <a href="#expertise" class="nav-link text-slate-600 dark:text-gray-300 hover:text-blue-500 dark:hover:text-blue-400 transition pb-1">Keahlian & Tools</a>
+                    <a href="#certificates" class="nav-link text-slate-600 dark:text-gray-300 hover:text-blue-500 dark:hover:text-blue-400 transition pb-1">Sertifikat</a>
+                    <a href="#belajar" class="nav-link text-blue-600 dark:text-blue-400 hover:text-blue-500 dark:hover:text-blue-300 transition pb-1">Belajar Bareng!</a>
+                </div>
+
+                <div class="flex items-center space-x-3 md:space-x-4">
+                    <button id="themeToggle" class="w-10 h-10 md:w-11 md:h-11 rounded-full bg-slate-200 dark:bg-slate-800 flex items-center justify-center text-yellow-500 dark:text-yellow-400 hover:scale-110 transition-transform shadow-inner border border-black/5 dark:border-white/10" title="Ganti Tema">
+                        <i class="fas fa-sun block dark:hidden text-lg"></i>
+                        <i class="fas fa-moon hidden dark:block text-lg"></i>
+                    </button>
+
+                    <a href="https://meet.google.com/txg-qaqt-cpa" target="_blank" rel="noopener noreferrer" class="hidden md:flex items-center bg-blue-100 dark:bg-blue-500/10 hover:bg-blue-200 dark:hover:bg-blue-500/20 border border-blue-300 dark:border-blue-500/30 text-blue-700 dark:text-blue-400 px-4 py-2 md:py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-sm dark:shadow-inner hover:shadow-[0_0_15px_rgba(59,130,246,0.3)] group">
+                        <i class="fas fa-video mr-1.5 group-hover:scale-110 transition-transform"></i> Diskusi Meet
+                    </a>
+                    <a href="#belajar" class="hidden sm:flex items-center btn-primary animate-soft-pulse px-5 py-2.5 rounded-full text-white text-xs font-bold uppercase tracking-wider shadow-lg">
+                        <i class="fas fa-rocket mr-1.5"></i> Daftar Kelas
+                    </a>
+                    <button class="lg:hidden text-2xl text-slate-700 dark:text-gray-300 hover:text-blue-500 dark:hover:text-white transition focus:outline-none" id="menuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="mobile-menu" class="lg:hidden glass border-t border-black/5 dark:border-white/10 px-6 hw-accelerate">
+                <div class="flex flex-col space-y-5 py-6 font-semibold text-center">
+                    <a href="#home" class="mobile-link text-slate-700 dark:text-gray-300 hover:text-blue-500 dark:hover:text-blue-400 transition">Beranda</a>
+                    <a href="#about" class="mobile-link text-slate-700 dark:text-gray-300 hover:text-blue-500 dark:hover:text-blue-400 transition">Profil</a>
+                    <a href="#expertise" class="mobile-link text-slate-700 dark:text-gray-300 hover:text-blue-500 dark:hover:text-blue-400 transition">Keahlian & Tools</a>
+                    <a href="#certificates" class="mobile-link text-slate-700 dark:text-gray-300 hover:text-blue-500 dark:hover:text-blue-400 transition">Sertifikat</a>
+                    <a href="#belajar" class="mobile-link text-blue-600 dark:text-blue-400 hover:text-blue-500 dark:hover:text-blue-300 transition">Belajar Bareng (Daftar)</a>
+                    <a href="https://meet.google.com/txg-qaqt-cpa" target="_blank" rel="noopener noreferrer" class="text-slate-800 dark:text-gray-400 font-bold pt-3 border-t border-black/5 dark:border-white/10 flex justify-center items-center gap-2 hover:text-blue-500 dark:hover:text-white transition">
+                        <i class="fas fa-video text-lg"></i> Diskusi via Meet
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <section id="home" class="min-h-screen flex items-center justify-center pt-28 pb-10 px-4 md:px-6 relative w-full overflow-hidden">
+            <div class="absolute top-10 -left-10 w-64 h-64 md:w-[30rem] md:h-[30rem] bg-blue-300/40 dark:bg-blue-600/20 rounded-full blur-[90px] md:blur-[120px] -z-10 animate-spin-slow origin-center hw-accelerate"></div>
+            <div class="absolute bottom-10 -right-10 w-72 h-72 md:w-[35rem] md:h-[35rem] bg-indigo-300/30 dark:bg-indigo-600/15 rounded-full blur-[90px] md:blur-[120px] -z-10 animate-spin-slow origin-bottom-right hw-accelerate" style="animation-direction: reverse;"></div>
+
+            <div class="container mx-auto max-w-screen-2xl flex flex-col md:flex-row items-center gap-12 lg:gap-20 w-full">
+                <div class="w-full md:w-3/5 text-center md:text-left z-10 hw-accelerate" data-aos="fade-up">
+                    <div class="inline-flex items-center gap-2 bg-blue-100 dark:bg-blue-500/10 border border-blue-200 dark:border-blue-500/20 text-blue-600 dark:text-blue-400 px-4 py-2 rounded-full text-[10px] md:text-xs font-bold uppercase tracking-widest mb-6 shadow-sm dark:shadow-inner">
+                        <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
+                        <span id="typed-text" class="type-cursor"></span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-7xl font-extrabold mb-4 md:mb-6 leading-[1.2] md:leading-[1.15] tracking-tight max-w-full text-slate-900 dark:text-white anti-maling">
+                        Inovasi Digital Bersama <br class="hidden lg:block"/> <span class="text-gradient">Bang Coding.</span>
+                    </h1>
+                    <p class="text-slate-600 dark:text-gray-400 text-sm sm:text-base md:text-lg mb-8 md:mb-10 max-w-xl leading-relaxed mx-auto md:mx-0 font-medium dark:font-light">
+                        Halo! Saya <span class="text-slate-900 dark:text-white font-bold dark:font-semibold">Tomy Adista Sanjaya</span>. Diakui secara digital sebagai profesional teknologi muda dari Pasirian, Lumajang. Berfokus pada AI, Robotika, Web Development, saya aktif menulis inovasi di <strong>Kompasiana</strong> dan membantu generasi muda belajar <em>coding</em>! 🚀
+                    </p>
+                    <div class="flex flex-wrap gap-4 md:gap-5 justify-center md:justify-start items-center">
+                        <a href="#expertise" class="btn-primary text-white px-6 md:px-8 py-3.5 md:py-4 rounded-xl font-bold text-xs md:text-sm uppercase tracking-wide flex items-center gap-2 shadow-[0_10px_20px_rgba(59,130,246,0.2)] dark:shadow-[0_0_20px_rgba(59,130,246,0.3)]">
+                            Lihat Keahlian <i class="fas fa-chart-bar ml-1"></i>
+                        </a>
+                        <div class="flex items-center space-x-3 md:space-x-4">
+                            <a href="#belajar" class="w-10 h-10 md:w-12 md:h-12 glass rounded-full flex items-center justify-center text-base md:text-lg text-green-600 dark:text-green-400 hover:bg-green-500 hover:text-white dark:hover:bg-green-500 dark:hover:text-white hover:scale-110 hover:-translate-y-1 transition-all duration-300 shadow-md dark:shadow-lg" title="Daftar Belajar Bareng">
+                                <i class="fab fa-whatsapp"></i>
+                            </a>
+                            <a href="https://github.com/specialistai720-beep" target="_blank" rel="noopener noreferrer" class="w-10 h-10 md:w-12 md:h-12 glass rounded-full flex items-center justify-center text-base md:text-lg text-slate-800 dark:text-white hover:bg-slate-800 hover:text-white dark:hover:bg-white dark:hover:text-slate-900 hover:scale-110 hover:-translate-y-1 transition-all duration-300 shadow-md dark:shadow-lg" title="GitHub Profil">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="https://www.tiktok.com/@robotikdancoding" target="_blank" rel="noopener noreferrer" class="w-10 h-10 md:w-12 md:h-12 glass rounded-full flex items-center justify-center text-base md:text-lg text-slate-800 dark:text-white hover:bg-[#000000] hover:text-white hover:scale-110 hover:-translate-y-1 transition-all duration-300 shadow-md dark:shadow-lg" title="Profil TikTok">
+                                <i class="fab fa-tiktok"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/in/tomyadistasanjaya?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noopener noreferrer" class="w-10 h-10 md:w-12 md:h-12 glass rounded-full flex items-center justify-center text-base md:text-lg text-slate-800 dark:text-white hover:bg-[#0077b5] hover:text-white dark:hover:bg-[#0077b5] dark:hover:text-white hover:scale-110 hover:-translate-y-1 transition-all duration-300 shadow-md dark:shadow-lg" title="Profil LinkedIn">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="w-full md:w-2/5 flex justify-center z-10 mt-6 md:mt-0 hw-accelerate" data-aos="zoom-in" data-aos-delay="150">
+                    <div class="relative animate-float">
+                        <div class="absolute inset-0 bg-blue-400 dark:bg-blue-500 rounded-full blur-[60px] md:blur-[90px] opacity-30 dark:opacity-40"></div>
+                        <div class="relative p-2 md:p-2.5 rounded-3xl bg-gradient-to-br from-blue-300/40 to-purple-300/40 dark:from-blue-500/40 dark:to-purple-500/40 glass">
+                            <img src="https://files.catbox.moe/6vzpz8.jpg" alt="Tomy Adista Sanjaya - Bang Coding" class="w-64 h-64 sm:w-72 sm:h-72 lg:w-96 lg:h-96 object-cover rounded-2xl grayscale-[15%] hover:grayscale-0 transition duration-700 shadow-xl dark:shadow-2xl border border-white/50 dark:border-white/5 anti-maling" style="pointer-events: none;" loading="lazy">
+                        </div>
+                        <div class="absolute -bottom-4 -left-2 md:-bottom-6 md:-left-6 glass px-4 py-3 md:px-6 md:py-4 rounded-xl md:rounded-2xl shadow-[0_15px_30px_rgba(0,0,0,0.1)] dark:shadow-[0_15px_30px_rgba(0,0,0,0.3)] flex items-center gap-3 md:gap-4 border border-blue-200 dark:border-blue-500/30 backdrop-blur-xl group hover:scale-105 transition-transform duration-300 anti-maling">
+                            <div class="text-blue-500 text-3xl md:text-4xl group-hover:animate-pulse"><i class="fas fa-search"></i></div>
+                            <div>
+                                <p class="text-[8px] md:text-[10px] text-slate-500 dark:text-gray-400 uppercase font-bold tracking-wider">Diakui Oleh</p>
+                                <p class="font-black text-slate-900 dark:text-white text-lg md:text-xl tracking-tight">Google AI</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-6 md:py-8 border-y border-slate-200 dark:border-white/5 bg-white/60 dark:bg-slate-900/60 backdrop-blur-md relative z-20 w-full hw-accelerate anti-maling">
+            <div class="container mx-auto px-4 md:px-6 max-w-screen-2xl">
+                <div class="flex flex-wrap justify-center gap-4 sm:gap-8 md:gap-12 lg:gap-20 text-slate-500 dark:text-gray-400">
+                    <div class="flex items-center gap-2 md:gap-3 hover:text-blue-500 dark:hover:text-blue-400 transition-colors duration-300 cursor-default group"><i class="fas fa-code text-xl md:text-2xl group-hover:scale-110 transition-transform"></i> <span class="font-bold text-[10px] md:text-sm tracking-widest uppercase">Software Dev</span></div>
+                    <div class="flex items-center gap-2 md:gap-3 hover:text-blue-500 dark:hover:text-blue-400 transition-colors duration-300 cursor-default group"><i class="fas fa-brain text-xl md:text-2xl group-hover:scale-110 transition-transform"></i> <span class="font-bold text-[10px] md:text-sm tracking-widest uppercase">AI Systems</span></div>
+                    <div class="flex items-center gap-2 md:gap-3 hover:text-blue-500 dark:hover:text-blue-400 transition-colors duration-300 cursor-default group"><i class="fas fa-robot text-xl md:text-2xl group-hover:scale-110 transition-transform"></i> <span class="font-bold text-[10px] md:text-sm tracking-widest uppercase">Robotics</span></div>
+                    <div class="flex items-center gap-2 md:gap-3 hover:text-blue-500 dark:hover:text-blue-400 transition-colors duration-300 cursor-default group"><i class="fas fa-shield-alt text-xl md:text-2xl group-hover:scale-110 transition-transform"></i> <span class="font-bold text-[10px] md:text-sm tracking-widest uppercase">Cybersecurity</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="py-20 md:py-24 px-4 md:px-6 relative w-full">
+            <div class="container mx-auto max-w-screen-xl">
+                <div class="glass p-6 md:p-10 lg:p-16 rounded-3xl md:rounded-[2.5rem] overflow-hidden relative border border-slate-200 dark:border-white/10 shadow-[0_10px_40px_rgba(0,0,0,0.05)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.2)] hw-accelerate">
+                    <div class="absolute top-0 right-0 w-64 h-64 md:w-80 md:h-80 bg-blue-300/20 dark:bg-blue-500/10 blur-[80px] md:blur-[100px] rounded-full -mr-20 -mt-20"></div>
+                    
+                    <div class="flex flex-col lg:flex-row gap-10 md:gap-12 lg:gap-20 items-center relative z-10 w-full">
+                        <div class="w-full lg:w-1/3 text-center lg:text-left anti-maling" data-aos="fade-right">
+                            <h2 class="text-3xl md:text-4xl lg:text-5xl font-black mb-4 leading-tight text-slate-900 dark:text-white">PROFIL & <br><span class="text-blue-500 uppercase">JEJAK DIGITAL</span></h2>
+                            <div class="h-1.5 w-20 md:w-24 bg-gradient-to-r from-blue-500 to-transparent mx-auto lg:mx-0 rounded-full mb-6"></div>
+                            <p class="text-slate-600 dark:text-gray-400 text-xs md:text-sm leading-relaxed max-w-sm mx-auto lg:mx-0 font-medium dark:font-normal">Berdedikasi dalam pengembangan teknologi, keamanan siber, dan edukasi digital interaktif.</p>
+                        </div>
+                        
+                        <div class="w-full lg:w-2/3" data-aos="fade-left">
+                            <div class="bg-slate-100/80 dark:bg-slate-800/40 p-5 md:p-7 rounded-2xl border border-slate-200 dark:border-white/5 mb-6 md:mb-8 relative overflow-hidden group shadow-inner">
+                                <div class="absolute top-0 left-0 w-1.5 h-full bg-blue-500 group-hover:w-full group-hover:bg-blue-500/5 transition-all duration-700 ease-out"></div>
+                                <p class="text-slate-700 dark:text-gray-300 text-sm md:text-base lg:text-lg leading-relaxed italic relative z-10 font-medium dark:font-light">
+                                    "Tercatat di jejak digital <strong>Kompasiana</strong> dan lainnya dengan julukan <strong class="text-slate-900 dark:text-white font-bold">'Bang Coding'</strong>. Walaupun memulai <em>experiment coding</em> dengan perangkat HP sejak di bangku SMP, saya berhasil memecahkan logika pemrograman dan mencetak <strong>250+ proyek dalam 8 bulan</strong> (termasuk proyek <em>Fox Language v2.0</em>)! Fokus karier saya memadukan inovasi Robotika & AI, riset keamanan data, serta aktif mengedukasi ribuan <em>developer</em> pemula via TikTok (1.6k+ pengikut)."
+                                </p>
+                            </div>
+                            
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6 anti-maling">
+                                <div class="glass p-4 md:p-6 rounded-2xl text-center detail-card border border-slate-200 dark:border-white/5 relative overflow-hidden">
+                                    <h4 class="text-2xl md:text-3xl lg:text-4xl font-black text-slate-900 dark:text-white mb-1">2011</h4>
+                                    <p class="text-[8px] md:text-[10px] text-slate-500 dark:text-gray-400 uppercase font-bold tracking-wider mt-1 md:mt-2">Tahun Kelahiran</p>
+                                </div>
+                                <div class="glass p-4 md:p-6 rounded-2xl text-center detail-card border border-blue-100 dark:border-white/5 bg-blue-50 dark:bg-blue-500/5">
+                                    <h4 class="text-2xl md:text-4xl font-black text-blue-600 dark:text-blue-400 mb-1 drop-shadow-none dark:drop-shadow-[0_0_12px_rgba(59,130,246,0.5)]">250<span class="text-slate-900 dark:text-white text-xl md:text-2xl">+</span></h4>
+                                    <p class="text-[8px] md:text-[10px] text-slate-600 dark:text-gray-300 uppercase font-bold tracking-wider mt-1 md:mt-2">Proyek (Dalam 8 Bulan)</p>
+                                </div>
+                                <div class="glass p-4 md:p-6 rounded-2xl text-center detail-card border border-slate-200 dark:border-white/5 flex flex-col justify-center">
+                                    <h4 class="text-base md:text-[1.3rem] font-black text-slate-900 dark:text-white leading-tight uppercase tracking-tight">Bang<br><span class="text-blue-600 dark:text-blue-400">Coding</span></h4>
+                                    <p class="text-[8px] md:text-[10px] text-slate-500 dark:text-gray-400 uppercase font-bold tracking-wider mt-1 md:mt-2">Persona Digital</p>
+                                </div>
+                                <div class="glass p-4 md:p-6 rounded-2xl text-center detail-card border border-purple-100 dark:border-white/5 bg-purple-50 dark:bg-purple-500/5">
+                                    <h4 class="text-2xl md:text-4xl font-black text-purple-600 dark:text-purple-400 mb-1 drop-shadow-none dark:drop-shadow-[0_0_12px_rgba(168,85,247,0.5)]">13+</h4>
+                                    <p class="text-[8px] md:text-[10px] text-slate-600 dark:text-gray-300 uppercase font-bold tracking-wider mt-1 md:mt-2">Sertifikat Resmi</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="expertise" class="py-20 md:py-24 px-4 md:px-6 bg-slate-100/50 dark:bg-slate-900/40 relative border-y border-slate-200 dark:border-white/5 w-full hw-accelerate">
+            <div class="container mx-auto max-w-screen-xl">
+                <div class="text-center mb-12 md:mb-16 anti-maling" data-aos="fade-up">
+                    <h2 class="text-3xl md:text-4xl lg:text-5xl font-black mb-3 md:mb-4 uppercase tracking-tight text-slate-900 dark:text-white">Data <span class="text-blue-500">Keahlian</span></h2>
+                    <p class="text-slate-600 dark:text-gray-400 text-sm md:text-base max-w-2xl mx-auto px-4 font-medium dark:font-normal">Rincian spesialisasi teknis yang presisi dan tervalidasi oleh rekam jejak digital.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 max-w-5xl mx-auto w-full">
+                    <div class="glass p-6 md:p-8 rounded-2xl md:rounded-3xl border border-slate-200 dark:border-white/10 detail-card w-full" data-aos="fade-up" data-aos-delay="100">
+                        <div class="flex items-center gap-4 md:gap-5 mb-5 md:mb-6 pb-5 md:pb-6 border-b border-slate-200 dark:border-white/10 anti-maling">
+                            <div class="min-w-[48px] h-12 md:w-14 md:h-14 rounded-xl bg-cyan-100 dark:bg-cyan-500/20 text-cyan-600 dark:text-cyan-400 flex items-center justify-center text-xl md:text-2xl shadow-inner border border-cyan-200 dark:border-cyan-500/20">
+                                <i class="fas fa-laptop-code"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg md:text-xl font-bold text-slate-900 dark:text-white uppercase tracking-wider">Programmer & Dev</h3>
+                                <p class="text-[10px] md:text-xs text-cyan-700 dark:text-cyan-400/70 font-mono mt-1">Kompetensi Inti</p>
+                            </div>
+                        </div>
+                        <ul class="space-y-3 md:space-y-4 text-xs md:text-sm text-slate-600 dark:text-gray-300 font-medium dark:font-normal">
+                            <li class="flex items-start gap-3 group">
+                                <i class="fas fa-check-circle text-cyan-500 mt-0.5 md:mt-1 transition-transform group-hover:scale-125 flex-shrink-0"></i>
+                                <span class="group-hover:text-slate-900 dark:group-hover:text-white transition-colors">Pembuat sekaligus konseptor <strong>Fox Language v2.0</strong>, bereksperimen menciptakan bahasa coding khusus pemula.</span>
+                            </li>
+                            <li class="flex items-start gap-3 group">
+                                <i class="fas fa-check-circle text-cyan-500 mt-0.5 md:mt-1 transition-transform group-hover:scale-125 flex-shrink-0"></i>
+                                <span class="group-hover:text-slate-900 dark:group-hover:text-white transition-colors">Pembuatan arsitektur <em>software</em> yang terstruktur untuk berbagai studi kasus penyelesaian masalah.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="glass p-6 md:p-8 rounded-2xl md:rounded-3xl border border-slate-200 dark:border-white/10 detail-card w-full" data-aos="fade-up" data-aos-delay="150">
+                        <div class="flex items-center gap-4 md:gap-5 mb-5 md:mb-6 pb-5 md:pb-6 border-b border-slate-200 dark:border-white/10 anti-maling">
+                            <div class="min-w-[48px] h-12 md:w-14 md:h-14 rounded-xl bg-blue-100 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400 flex items-center justify-center text-xl md:text-2xl shadow-inner border border-blue-200 dark:border-blue-500/20">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg md:text-xl font-bold text-slate-900 dark:text-white uppercase tracking-wider">Robotika & AI</h3>
+                                <p class="text-[10px] md:text-xs text-blue-700 dark:text-blue-400/70 font-mono mt-1">Fokus Riset & Inovasi</p>
+                            </div>
+                        </div>
+                        <ul class="space-y-3 md:space-y-4 text-xs md:text-sm text-slate-600 dark:text-gray-300 font-medium dark:font-normal">
+                            <li class="flex items-start gap-3 group">
+                                <i class="fas fa-check-circle text-blue-500 mt-0.5 md:mt-1 transition-transform group-hover:scale-125 flex-shrink-0"></i>
+                                <span class="group-hover:text-slate-900 dark:group-hover:text-white transition-colors">Minat dan implementasi khusus dalam integrasi Kecerdasan Buatan (AI) pada sistem robotik.</span>
+                            </li>
+                            <li class="flex items-start gap-3 group">
+                                <i class="fas fa-check-circle text-blue-500 mt-0.5 md:mt-1 transition-transform group-hover:scale-125 flex-shrink-0"></i>
+                                <span class="group-hover:text-slate-900 dark:group-hover:text-white transition-colors">Melakukan riset tingkat lanjut mengenai arsitektur mesin dan integrasi teknologi inovasi cerdas.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="glass p-6 md:p-8 rounded-2xl md:rounded-3xl border border-slate-200 dark:border-white/10 detail-card w-full" data-aos="fade-up" data-aos-delay="200">
+                        <div class="flex items-center gap-4 md:gap-5 mb-5 md:mb-6 pb-5 md:pb-6 border-b border-slate-200 dark:border-white/10 anti-maling">
+                            <div class="min-w-[48px] h-12 md:w-14 md:h-14 rounded-xl bg-purple-100 dark:bg-purple-500/20 text-purple-600 dark:text-purple-400 flex items-center justify-center text-xl md:text-2xl shadow-inner border border-purple-200 dark:border-purple-500/20">
+                                <i class="fas fa-pen-nib"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg md:text-xl font-bold text-slate-900 dark:text-white uppercase tracking-wider">Edukator Tech</h3>
+                                <p class="text-[10px] md:text-xs text-purple-700 dark:text-purple-400/70 font-mono mt-1">Kompasiana & Media Digital</p>
+                            </div>
+                        </div>
+                        <ul class="space-y-3 md:space-y-4 text-xs md:text-sm text-slate-600 dark:text-gray-300 font-medium dark:font-normal">
+                            <li class="flex items-start gap-3 group">
+                                <i class="fas fa-check-circle text-purple-500 mt-0.5 md:mt-1 transition-transform group-hover:scale-125 flex-shrink-0"></i>
+                                <span class="group-hover:text-slate-900 dark:group-hover:text-white transition-colors">Penulis aktif di <strong>Kompasiana</strong>, mempublikasikan karya seputar AI, Robotika, IoT, dan inovasi pendidikan.</span>
+                            </li>
+                            <li class="flex items-start gap-3 group">
+                                <i class="fas fa-check-circle text-purple-500 mt-0.5 md:mt-1 transition-transform group-hover:scale-125 flex-shrink-0"></i>
+                                <span class="group-hover:text-slate-900 dark:group-hover:text-white transition-colors">Membantu pengembang muda memahami logika pemrograman secara interaktif via TikTok (@robotikdancoding).</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="glass p-6 md:p-8 rounded-2xl md:rounded-3xl border border-slate-200 dark:border-white/10 detail-card w-full" data-aos="fade-up" data-aos-delay="250">
+                        <div class="flex items-center gap-4 md:gap-5 mb-5 md:mb-6 pb-5 md:pb-6 border-b border-slate-200 dark:border-white/10 anti-maling">
+                            <div class="min-w-[48px] h-12 md:w-14 md:h-14 rounded-xl bg-red-100 dark:bg-red-500/20 text-red-600 dark:text-red-400 flex items-center justify-center text-xl md:text-2xl shadow-inner border border-red-200 dark:border-red-500/20">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg md:text-xl font-bold text-slate-900 dark:text-white uppercase tracking-wider">Keamanan Data</h3>
+                                <p class="text-[10px] md:text-xs text-red-700 dark:text-red-400/70 font-mono mt-1">Analisa & Perlindungan</p>
+                            </div>
+                        </div>
+                        <ul class="space-y-3 md:space-y-4 text-xs md:text-sm text-slate-600 dark:text-gray-300 font-medium dark:font-normal">
+                            <li class="flex items-start gap-3 group">
+                                <i class="fas fa-check-circle text-red-500 mt-0.5 md:mt-1 transition-transform group-hover:scale-125 flex-shrink-0"></i>
+                                <span class="group-hover:text-slate-900 dark:group-hover:text-white transition-colors">Aktif sebagai pengembang alat defensif <em>Purple Team</em> dan berkontribusi pada komunitas CISA.</span>
+                            </li>
+                            <li class="flex items-start gap-3 group">
+                                <i class="fas fa-check-circle text-red-500 mt-0.5 md:mt-1 transition-transform group-hover:scale-125 flex-shrink-0"></i>
+                                <span class="group-hover:text-slate-900 dark:group-hover:text-white transition-colors">Analisis presisi terhadap kerentanan sistem perangkat lunak dan evaluasi mitigasi risiko digital.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mt-20 md:mt-24 text-center max-w-5xl mx-auto anti-maling" data-aos="fade-up">
+                    <div class="inline-flex items-center gap-2 bg-blue-100 dark:bg-blue-500/10 border border-blue-200 dark:border-blue-500/20 text-blue-600 dark:text-blue-400 px-4 py-2 rounded-full text-[10px] md:text-xs font-bold uppercase tracking-widest mb-6 shadow-inner">
+                        <i class="fas fa-code"></i> Tech Stack Dikuasai
+                    </div>
+                    <h3 class="text-2xl md:text-3xl font-black mb-10 text-slate-900 dark:text-white">Bahasa & Tools <span class="text-blue-500">Pemrograman</span></h3>
+                    
+                    <div class="flex flex-wrap justify-center gap-6 md:gap-8 lg:gap-10">
+                        <div class="flex flex-col items-center gap-3 group">
+                            <div class="w-20 h-16 md:w-24 md:h-20 glass rounded-2xl flex items-center justify-center text-3xl md:text-4xl text-blue-500 dark:text-blue-400 group-hover:bg-[#3776AB] group-hover:text-white dark:group-hover:text-white group-hover:scale-110 transition-all duration-300 shadow-lg border border-slate-200 dark:border-white/5 hw-accelerate">
+                                <i class="fab fa-python"></i>
+                            </div>
+                            <span class="text-[11px] md:text-xs font-bold text-slate-600 dark:text-gray-400 group-hover:text-blue-600 dark:group-hover:text-white transition-colors">Python</span>
+                        </div>
+                        
+                        <div class="flex flex-col items-center gap-3 group">
+                            <div class="w-20 h-16 md:w-24 md:h-20 glass rounded-2xl flex items-center justify-center gap-1.5 md:gap-2 group-hover:bg-gradient-to-br group-hover:from-orange-500 group-hover:to-blue-500 transition-all duration-300 shadow-lg border border-slate-200 dark:border-white/5 px-2 hw-accelerate">
+                                <i class="fab fa-html5 text-xl md:text-2xl text-orange-600 dark:text-orange-500 group-hover:text-white transition-colors"></i>
+                                <i class="fab fa-css3-alt text-xl md:text-2xl text-blue-600 dark:text-blue-500 group-hover:text-white transition-colors"></i>
+                                <i class="fab fa-js text-xl md:text-2xl text-yellow-500 dark:text-yellow-400 group-hover:text-white transition-colors"></i>
+                            </div>
+                            <span class="text-[11px] md:text-xs font-bold text-slate-600 dark:text-gray-400 group-hover:text-blue-600 dark:group-hover:text-white transition-colors text-center leading-tight">Web Dev</span>
+                        </div>
+
+                        <div class="flex flex-col items-center gap-3 group">
+                            <div class="w-20 h-16 md:w-24 md:h-20 glass rounded-2xl flex items-center justify-center text-2xl md:text-3xl text-blue-600 dark:text-blue-500 group-hover:bg-[#00599C] group-hover:text-white dark:group-hover:text-white group-hover:scale-110 transition-all duration-300 shadow-lg border border-slate-200 dark:border-white/5 font-black tracking-tighter hw-accelerate">
+                                C++
+                            </div>
+                            <span class="text-[11px] md:text-xs font-bold text-slate-600 dark:text-gray-400 group-hover:text-blue-600 dark:group-hover:text-white transition-colors">C++</span>
+                        </div>
+
+                        <div class="flex flex-col items-center gap-3 group">
+                            <div class="w-20 h-16 md:w-24 md:h-20 glass rounded-2xl flex items-center justify-center text-3xl md:text-4xl text-red-600 dark:text-red-500 group-hover:bg-[#f89820] group-hover:text-white dark:group-hover:text-white group-hover:scale-110 transition-all duration-300 shadow-lg border border-slate-200 dark:border-white/5 hw-accelerate">
+                                <i class="fab fa-java"></i>
+                            </div>
+                            <span class="text-[11px] md:text-xs font-bold text-slate-600 dark:text-gray-400 group-hover:text-blue-600 dark:group-hover:text-white transition-colors">Java</span>
+                        </div>
+
+                        <div class="flex flex-col items-center gap-3 group">
+                            <div class="w-20 h-16 md:w-24 md:h-20 glass rounded-2xl flex items-center justify-center text-3xl md:text-4xl text-yellow-500 group-hover:bg-[#F9A52B] group-hover:text-white dark:group-hover:text-white group-hover:scale-110 transition-all duration-300 shadow-lg border border-slate-200 dark:border-white/5 hw-accelerate">
+                                <i class="fas fa-cat"></i>
+                            </div>
+                            <span class="text-[11px] md:text-xs font-bold text-slate-600 dark:text-gray-400 group-hover:text-blue-600 dark:group-hover:text-white transition-colors text-center leading-tight">Scratch /<br>Pictoblox</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="certificates" class="py-20 md:py-24 px-4 md:px-6 relative w-full hw-accelerate">
+            <div class="absolute top-20 left-0 w-64 h-64 md:w-[40rem] md:h-[40rem] bg-purple-300/20 dark:bg-purple-600/10 rounded-full blur-[90px] md:blur-[150px] -z-10 animate-spin-slow origin-center"></div>
+            <div class="container mx-auto max-w-screen-xl w-full">
+                
+                <div class="text-center mb-12 md:mb-16 anti-maling" data-aos="fade-down">
+                    <h2 class="text-3xl md:text-4xl lg:text-5xl font-black mb-3 md:mb-4 uppercase tracking-tight text-slate-900 dark:text-white">Kredensial & <span class="text-blue-500">Pengakuan</span></h2>
+                    <p class="text-slate-600 dark:text-gray-400 text-sm md:text-base max-w-2xl mx-auto px-4 font-medium dark:font-normal">Dokumentasi pencapaian teknis yang memvalidasi kompetensi di industri digital.</p>
+                </div>
+
+                <div class="glass p-6 md:p-12 rounded-3xl md:rounded-[2.5rem] border border-blue-200 dark:border-blue-500/40 shadow-[0_10px_30px_rgba(59,130,246,0.1)] dark:shadow-[0_0_50px_rgba(59,130,246,0.15)] relative overflow-hidden group mb-12 md:mb-16 w-full hw-accelerate" data-aos="fade-up">
+                    <div class="absolute top-0 right-0 w-40 h-40 md:w-64 md:h-64 bg-blue-300/30 dark:bg-blue-500/20 blur-[60px] md:blur-[80px] rounded-full -mr-10 -mt-10 pointer-events-none transition-all duration-700 group-hover:bg-blue-400/40 dark:group-hover:bg-blue-400/30"></div>
+                    
+                    <div class="flex flex-col lg:flex-row gap-8 md:gap-12 items-center relative z-10 w-full">
+                        <div class="w-full lg:w-2/5 anti-maling">
+                            <div class="inline-flex items-center gap-2 bg-gradient-to-r from-blue-100 to-transparent dark:from-blue-500/20 text-blue-600 dark:text-blue-400 px-4 py-2 md:px-5 md:py-2.5 rounded-full text-[10px] md:text-xs font-bold uppercase tracking-widest mb-4 md:mb-6 border border-blue-200 dark:border-blue-500/30 shadow-inner">
+                                <i class="fab fa-google text-base md:text-lg"></i> <i class="fab fa-microsoft text-base md:text-lg ml-1"></i> Pengakuan Raksasa
+                            </div>
+                            <h3 class="text-2xl md:text-3xl lg:text-4xl font-black text-slate-900 dark:text-white mb-3 md:mb-5 leading-tight">Sertifikasi & Validasi <br class="hidden lg:block"/> <span class="text-blue-500">Google & Microsoft</span></h3>
+                            <p class="text-slate-600 dark:text-gray-400 text-xs md:text-sm lg:text-base leading-relaxed mb-6 md:mb-8 font-medium dark:font-light">
+                                Pencapaian eksklusif yang divalidasi langsung oleh dua raksasa teknologi dunia, Google dan Microsoft. Sertifikasi ini menjadi bukti otentik kompetensi tingkat lanjut dan dedikasi "Bang Coding" dalam menguasai inovasi industri teknologi terkini.
+                            </p>
+                            <ul class="space-y-3 md:space-y-4 text-xs md:text-sm text-slate-700 dark:text-gray-300 font-bold dark:font-medium border-l-2 border-blue-400 dark:border-blue-500/40 pl-4 md:pl-5">
+                                <li class="flex items-center"><i class="fas fa-check-circle text-blue-500 mr-2 md:mr-3 text-base md:text-lg flex-shrink-0"></i> Diakui Standar Industri Global</li>
+                                <li class="flex items-center"><i class="fas fa-check-circle text-blue-500 mr-2 md:mr-3 text-base md:text-lg flex-shrink-0"></i> Validasi Kompetensi Teknis & Logika</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="w-full lg:w-3/5 grid grid-cols-1 sm:grid-cols-2 gap-5 md:gap-6 lg:gap-8 justify-center">
+                            
+                            <div class="relative w-full rounded-xl md:rounded-2xl overflow-hidden shadow-[0_15px_30px_rgba(0,0,0,0.15)] dark:shadow-[0_15px_30px_rgba(0,0,0,0.5)] border-2 border-slate-200 dark:border-white/10 transition-all duration-500 hw-accelerate group/cert anti-maling">
+                                <div class="absolute inset-0 bg-black/50 opacity-0 group-hover/cert:opacity-100 transition-opacity duration-300 flex items-center justify-center z-10 pointer-events-none backdrop-blur-[2px]">
+                                    <span class="bg-blue-600/90 text-white px-3 py-1.5 md:px-4 md:py-2 rounded-full text-[10px] md:text-xs font-bold border border-blue-400 shadow-lg flex items-center gap-2 transform translate-y-4 group-hover/cert:translate-y-0 transition-transform duration-300">
+                                        <i class="fab fa-google"></i> Sertifikat Google
+                                    </span>
+                                </div>
+                                <img src="https://files.catbox.moe/ry3wnr.jpg" alt="Sertifikat Pengakuan Google Bang Coding" class="w-full h-full object-cover group-hover/cert:scale-110 transition-transform duration-700 ease-out" style="pointer-events: none;" loading="lazy">
+                            </div>
+
+                            <div class="relative w-full rounded-xl md:rounded-2xl overflow-hidden shadow-[0_15px_30px_rgba(0,0,0,0.15)] dark:shadow-[0_15px_30px_rgba(0,0,0,0.5)] border-2 border-slate-200 dark:border-white/10 transition-all duration-500 hw-accelerate group/cert anti-maling">
+                                <div class="absolute inset-0 bg-black/50 opacity-0 group-hover/cert:opacity-100 transition-opacity duration-300 flex items-center justify-center z-10 pointer-events-none backdrop-blur-[2px]">
+                                    <span class="bg-blue-600/90 text-white px-3 py-1.5 md:px-4 md:py-2 rounded-full text-[10px] md:text-xs font-bold border border-blue-400 shadow-lg flex items-center gap-2 transform translate-y-4 group-hover/cert:translate-y-0 transition-transform duration-300">
+                                        <i class="fab fa-microsoft"></i> Sertifikat Microsoft
+                                    </span>
+                                </div>
+                                <img src="https://files.catbox.moe/mpl7w9.jpg" alt="Sertifikat Pengakuan Microsoft Bang Coding" class="w-full h-full object-cover group-hover/cert:scale-110 transition-transform duration-700 ease-out" style="pointer-events: none;" loading="lazy">
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div data-aos="fade-up" data-aos-delay="150" class="w-full hw-accelerate anti-maling">
+                    <div class="text-center mb-4 md:mb-6">
+                        <div class="inline-flex items-center gap-2 bg-purple-100 dark:bg-purple-500/10 border border-purple-200 dark:border-purple-500/20 px-4 py-1.5 md:px-5 md:py-2 rounded-full mb-2 md:mb-3 shadow-inner">
+                            <i class="fas fa-archive text-purple-600 dark:text-purple-400 text-sm md:text-base"></i>
+                            <span class="text-purple-700 dark:text-purple-300 text-[10px] md:text-xs font-bold tracking-widest uppercase">Arsip 13+ Kredensial Lainnya</span>
+                        </div>
+                        <p class="text-slate-500 dark:text-gray-500 text-xs md:text-sm px-4">Dicoding, Coursera, Cyber Academy, dan Instansi Terkait.</p>
+                    </div>
+                    
+                    <div class="glass p-1 md:p-4 rounded-2xl md:rounded-[2rem] overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.1)] dark:shadow-[0_10px_30px_rgba(0,0,0,0.3)] border border-slate-200 dark:border-white/10 w-full max-w-4xl mx-auto group hw-accelerate">
+                        <div class="flex items-center gap-1.5 md:gap-2 px-3 md:px-4 py-2 md:py-3 bg-slate-100 dark:bg-slate-900/90 rounded-t-xl md:rounded-t-2xl border-b border-slate-200 dark:border-white/5 group-hover:bg-slate-200 dark:group-hover:bg-slate-800 transition-colors duration-300">
+                            <div class="w-2.5 h-2.5 md:w-3 md:h-3 rounded-full bg-red-500 shadow-inner"></div>
+                            <div class="w-2.5 h-2.5 md:w-3 md:h-3 rounded-full bg-yellow-500 shadow-inner"></div>
+                            <div class="w-2.5 h-2.5 md:w-3 md:h-3 rounded-full bg-green-500 shadow-inner"></div>
+                            <div class="ml-2 md:ml-4 text-[8px] md:text-xs font-mono text-slate-500 dark:text-gray-500 flex-1 text-center pr-6 md:pr-10 truncate font-bold dark:font-normal">database_kredensial_arsip.pdf <i class="fas fa-lock text-green-600 dark:text-green-500/70 ml-1"></i></div>
+                        </div>
+                        <div class="iframe-container bg-slate-200 dark:bg-slate-900 rounded-b-xl md:rounded-b-2xl" style="padding-top: 56.25%;">
+                            <iframe src="https://drive.google.com/file/d/1C758f0cSzd3unqiiNULeM_J98R-clON7/preview" class="absolute top-0 left-0 w-full h-full opacity-90 group-hover:opacity-100 transition-opacity duration-300" frameborder="0" allowfullscreen loading="lazy"></iframe>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="course-records" class="py-16 md:py-24 px-4 md:px-6 relative w-full bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-white/5 hw-accelerate overflow-hidden">
+            <div class="absolute top-40 right-0 w-64 h-64 bg-cyan-300/20 dark:bg-cyan-600/10 rounded-full blur-[100px] -z-10 animate-pulse"></div>
+            
+            <div class="container mx-auto max-w-screen-xl relative z-10">
+                <div class="text-center mb-12 md:mb-16 anti-maling" data-aos="fade-down">
+                    <h2 class="text-3xl md:text-4xl lg:text-5xl font-black mb-3 md:mb-4 uppercase tracking-tight text-slate-900 dark:text-white">Jejak <span class="text-blue-500">Akademik Digital</span></h2>
+                    <p class="text-slate-600 dark:text-gray-400 text-sm md:text-base max-w-2xl mx-auto px-4 font-medium dark:font-normal">Rincian kursus, sertifikasi, nilai, dan jam terbang pembelajaran dari berbagai platform global ternama.</p>
+                </div>
+
+                <div class="space-y-12 md:space-y-16">
+                    
+                    <div data-aos="fade-up">
+                        <h3 class="text-xl md:text-2xl font-black mb-6 text-slate-800 dark:text-white flex items-center gap-3 border-b-2 border-blue-500 inline-block pb-2">
+                            <i class="fas fa-globe-americas text-blue-500"></i> Coursera & DeepLearning.AI
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+                            <div class="glass p-5 rounded-2xl border border-slate-200 dark:border-white/10 detail-card relative overflow-hidden group">
+                                <div class="absolute top-0 right-0 w-2 h-full bg-blue-500 group-hover:w-3 transition-all"></div>
+                                <h4 class="font-bold text-lg text-slate-900 dark:text-white mb-2 leading-tight pr-4">AI For Everyone</h4>
+                                <div class="flex flex-wrap gap-2 mb-4">
+                                    <span class="text-[10px] font-bold bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300 px-2.5 py-1 rounded-md border border-blue-200 dark:border-blue-500/30">DeepLearning.ai / Coursera</span>
+                                </div>
+                                <ul class="text-sm text-slate-600 dark:text-gray-400 space-y-2 font-medium">
+                                    <li class="flex items-center gap-2"><i class="fas fa-star text-yellow-500 w-4"></i> Nilai: <span class="font-bold text-slate-800 dark:text-white">89.37%</span></li>
+                                    <li class="flex items-center gap-2"><i class="far fa-calendar-alt text-blue-400 w-4"></i> Tanggal: 10 Februari 2026</li>
+                                    <li class="flex items-center gap-2"><i class="far fa-clock text-green-500 w-4"></i> Durasi: 6 jam</li>
+                                </ul>
+                            </div>
+                            <div class="glass p-5 rounded-2xl border border-slate-200 dark:border-white/10 detail-card relative overflow-hidden group">
+                                <div class="absolute top-0 right-0 w-2 h-full bg-blue-500 group-hover:w-3 transition-all"></div>
+                                <h4 class="font-bold text-lg text-slate-900 dark:text-white mb-2 leading-tight pr-4">Introduction to AI</h4>
+                                <div class="flex flex-wrap gap-2 mb-4">
+                                    <span class="text-[10px] font-bold bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300 px-2.5 py-1 rounded-md border border-blue-200 dark:border-blue-500/30">Coursera</span>
+                                </div>
+                                <ul class="text-sm text-slate-600 dark:text-gray-400 space-y-2 font-medium">
+                                    <li class="flex items-center gap-2"><i class="fas fa-star text-yellow-500 w-4"></i> Nilai: <span class="font-bold text-slate-800 dark:text-white">95%</span></li>
+                                    <li class="flex items-center gap-2"><i class="far fa-calendar-alt text-blue-400 w-4"></i> Tanggal: 7 Maret 2026</li>
+                                    <li class="flex items-center gap-2"><i class="far fa-clock text-green-500 w-4"></i> Durasi: 1 jam</li>
+                                </ul>
+                            </div>
+                            <div class="glass p-5 rounded-2xl border border-slate-200 dark:border-white/10 detail-card relative overflow-hidden group">
+                                <div class="absolute top-0 right-0 w-2 h-full bg-blue-500 group-hover:w-3 transition-all"></div>
+                                <h4 class="font-bold text-lg text-slate-900 dark:text-white mb-2 leading-tight pr-4">Introduction to Computers</h4>
+                                <div class="flex flex-wrap gap-2 mb-4">
+                                    <span class="text-[10px] font-bold bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300 px-2.5 py-1 rounded-md border border-blue-200 dark:border-blue-500/30">Coursera</span>
+                                </div>
+                                <ul class="text-sm text-slate-600 dark:text-gray-400 space-y-2 font-medium">
+                                    <li class="flex items-center gap-2"><i class="fas fa-star text-yellow-500 w-4"></i> Nilai: <span class="font-bold text-slate-800 dark:text-white">92.66%</span></li>
+                                    <li class="flex items-center gap-2"><i class="far fa-calendar-alt text-blue-400 w-4"></i> Tanggal: 21 Maret 2026</li>
+                                    <li class="flex items-center gap-2"><i class="far fa-clock text-green-500 w-4"></i> Durasi: 16 jam</li>
+                                </ul>
+                            </div>
+                            <div class="glass p-5 rounded-2xl border border-slate-200 dark:border-white/10 detail-card relative overflow-hidden group">
+                                <div class="absolute top-0 right-0 w-2 h-full bg-blue-500 group-hover:w-3 transition-all"></div>
+                                <h4 class="font-bold text-lg text-slate-900 dark:text-white mb-2 leading-tight pr-4">Word Forms and Simple Present Tense</h4>
+                                <div class="flex flex-wrap gap-2 mb-4">
+                                    <span class="text-[10px] font-bold bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300 px-2.5 py-1 rounded-md border border-blue-200 dark:border-blue-500/30">UC Irvine / Coursera</span>
+                                </div>
+                                <ul class="text-sm text-slate-600 dark:text-gray-400 space-y-2 font-medium">
+                                    <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500 w-4"></i> Status: <span class="font-bold text-green-600 dark:text-green-400">Lulus</span></li>
+                                    <li class="flex items-center gap-2"><i class="far fa-calendar-alt text-blue-400 w-4"></i> Tanggal: 9 Februari 2026</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div data-aos="fade-up" data-aos-delay="100">
+                        <h3 class="text-xl md:text-2xl font-black mb-6 text-slate-800 dark:text-white flex items-center gap-3 border-b-2 border-indigo-500 inline-block pb-2">
+                            <i class="fas fa-laptop-code text-indigo-500"></i> Dicoding Academy
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
+                            
+                            <div class="glass p-4 rounded-2xl border border-slate-200 dark:border-white/10 detail-card relative overflow-hidden">
+                                <div class="absolute top-0 right-0 w-1.5 h-full bg-indigo-500"></div>
+                                <h4 class="font-bold text-sm md:text-base text-slate-900 dark:text-white mb-3 pr-2">Introduction to Financial Literacy</h4>
+                                <ul class="text-xs text-slate-600 dark:text-gray-400 space-y-1.5 font-medium">
+                                    <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500 w-3"></i> Lulus</li>
+                                    <li class="flex items-center gap-2"><i class="far fa-calendar-alt text-indigo-400 w-3"></i> 13 Jan 2026</li>
+                                    <li class="flex items-center gap-2"><i class="far fa-clock text-green-500 w-3"></i> 6 jam</li>
+                                </ul>
+                            </div>
+                            <div class="glass p-4 rounded-2xl border border-slate-200 dark:border-white/10 detail-card relative overflow-hidden">
+                                <div class="absolute top-0 right-0 w-1.5 h-full bg-indigo-500"></div>
+                                <h4 class="font-bold text-sm md:text-base text-slate-900 dark:text-white mb-3 pr-2">Memulai Pemrograman dengan Haskell</h4>
+                                <ul class="text-xs text-slate-600 dark:text-gray-400 space-y-1.5 font-medium">
+                                    <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500 w-3"></i> Lulus</li>
+                                    <li class="flex items-center gap-2"><i class="far fa-calendar-alt text-indigo-400 w-3"></i> 28 Nov 2025</li>
+                                    <li class="flex items-center gap-2"><i class="far fa-clock text-green-500 w-3"></i> 20 jam</li>
+                                </ul>
+                            </div>
+                            <div class="glass p-4 rounded-2xl border border-slate-200 dark:border-white/10 detail-card relative overflow-hidden">
+                                <div class="absolute top-0 right-0 w-1.5 h-full bg-indigo-500"></div>
+                                <h4 class="font-bold text-sm md:text-base text-slate-900 dark:text-white mb-3 pr-2">Belajar Prinsip Pemrograman SOLID</h4>
+                                <ul class="text-xs text-slate-600 dark:text-gray-400 space-y-1.5 font-medium">
+                                    <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500 w-3"></i> Lulus</li>
+                                    <li class="flex items-center gap-2"><i class="far fa-calendar-alt text-indigo-400 w-3"></i> 28 Nov 2025</li>
+                                    <li class="flex items-center gap-2"><i class="far fa-clock text-green-500 w-3"></i> 15 jam</li>
+                                </ul>
+                            </div>
+                            <div class="glass p-4 rounded-2xl border border-slate-200 dark:border-white/10 detail-card relative overflow-hidden">
+                                <div class="absolute top-0 right-0 w-1.5 h-full bg-indigo-500"></div>
+                                <h4 class="font-bold text-sm md:text-base text-slate-900 dark:text-white mb-3 pr-2">Memulai Pemrograman Dengan C</h4>
+                                <ul class="text-xs text-slate-600 dark:text-gray-400 space-y-1.5 font-medium">
+                                    <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500 w-3"></i> Lulus</li>
+                                    <li class="flex items-center gap-2"><i class="far fa-calendar-alt text-indigo-400 w-3"></i> 28 Nov 2025</li>
+                                    <li class="flex items-center gap-2"><i class="far fa-clock text-green-500 w-3"></i> 15 jam</li>
+                                </ul>
+                            </div>
+                            <div class="glass p-4 rounded-2xl border border-slate-200 dark:border-white/10 detail-card relative overflow-hidden">
+                                <div class="absolute top-0 right-0 w-1.5 h-full bg-indigo-500"></div>
+                                <h4 class="font-bold text-sm md:text-base text-slate-900 dark:text-white mb-3 pr-2">Belajar Dasar Manajemen Proyek</h4>
+                                <ul class="text-xs text-slate-600 dark:text-gray-400 space-y-1.5 font-medium">
+                                    <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500 w-3"></i> Lulus</li>
+                                    <li class="flex items-center gap-2"><i class="far fa-calendar-alt text-indigo-400 w-3"></i> 28 Nov 2025</li>
+                                    <li class="flex items-center gap-2"><i class="far fa-clock text-green-500 w-3"></i> 11 jam</li>
+                                </ul>
+                            </div>
+                            <div class="glass p-4 rounded-2xl border border-slate-200 dark:border-white/10 detail-card relative overflow-hidden">
+                                <div class="absolute top-0 right-0 w-1.5 h-full bg-indigo-500"></div>
+                                <h4 class="font-bold text-sm md:text-base text-slate-900 dark:text-white mb-3 pr-2">Memulai Pemrograman dengan Python</h4>
+                                <ul class="text-xs text-slate-600 dark:text-gray-400 space-y-1.5 font-medium">
+                                    <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500 w-3"></i> Lulus</li>
+                                    <li class="flex items-center gap-2"><i class="far fa-calendar-alt text-indigo-400 w-3"></i> 28 Sep 2025</li>
+                                    <li class="flex items-center gap-2"><i class="far fa-clock text-green-500 w-3"></i> 60 jam</li>
+                                </ul>
+                            </div>
+                            <div class="glass p-4 rounded-2xl border border-slate-200 dark:border-white/10 detail-card relative overflow-hidden">
+                                <div class="absolute top-0 right-0 w-1.5 h-full bg-indigo-500"></div>
+                                <h4 class="font-bold text-sm md:text-base text-slate-900 dark:text-white mb-3 pr-2">Belajar Dasar AI</h4>
+                                <ul class="text-xs text-slate-600 dark:text-gray-400 space-y-1.5 font-medium">
+                                    <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500 w-3"></i> Lulus</li>
+                                    <li class="flex items-center gap-2"><i class="far fa-calendar-alt text-indigo-400 w-3"></i> 27 Sep 2025</li>
+                                    <li class="flex items-center gap-2"><i class="far fa-clock text-green-500 w-3"></i> 10 jam</li>
+                                </ul>
+                            </div>
+                            <div class="glass p-4 rounded-2xl border border-slate-200 dark:border-white/10 detail-card relative overflow-hidden">
+                                <div class="absolute top-0 right-0 w-1.5 h-full bg-indigo-500"></div>
+                                <h4 class="font-bold text-sm md:text-base text-slate-900 dark:text-white mb-3 pr-2">Memulai Pemrograman Dengan Java</h4>
+                                <ul class="text-xs text-slate-600 dark:text-gray-400 space-y-1.5 font-medium">
+                                    <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500 w-3"></i> Lulus</li>
+                                    <li class="flex items-center gap-2"><i class="far fa-calendar-alt text-indigo-400 w-3"></i> 28 Nov 2025</li>
+                                    <li class="flex items-center gap-2"><i class="far fa-clock text-green-500 w-3"></i> 15 jam</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div data-aos="fade-up" data-aos-delay="150">
+                        <h3 class="text-xl md:text-2xl font-black mb-6 text-slate-800 dark:text-white flex items-center gap-3 border-b-2 border-red-500 inline-block pb-2">
+                            <i class="fas fa-user-secret text-red-500"></i> Cyber Army Indonesia
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 max-w-4xl">
+                            <div class="glass p-5 rounded-2xl border border-slate-200 dark:border-white/10 detail-card relative overflow-hidden group">
+                                <div class="absolute top-0 right-0 w-2 h-full bg-red-500 group-hover:w-3 transition-all"></div>
+                                <h4 class="font-bold text-lg text-slate-900 dark:text-white mb-3 leading-tight pr-4">Classical Cryptography for Beginner</h4>
+                                <ul class="text-sm text-slate-600 dark:text-gray-400 space-y-2 font-medium">
+                                    <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500 w-4"></i> Status: <span class="font-bold text-green-600 dark:text-green-400">Lulus</span></li>
+                                    <li class="flex items-center gap-2"><i class="far fa-calendar-alt text-red-400 w-4"></i> Tanggal: 6 Januari 2026</li>
+                                </ul>
+                            </div>
+                            <div class="glass p-5 rounded-2xl border border-slate-200 dark:border-white/10 detail-card relative overflow-hidden group">
+                                <div class="absolute top-0 right-0 w-2 h-full bg-red-500 group-hover:w-3 transition-all"></div>
+                                <h4 class="font-bold text-lg text-slate-900 dark:text-white mb-3 leading-tight pr-4">Introduction to Information Security</h4>
+                                <ul class="text-sm text-slate-600 dark:text-gray-400 space-y-2 font-medium">
+                                    <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500 w-4"></i> Status: <span class="font-bold text-green-600 dark:text-green-400">Lulus</span></li>
+                                    <li class="flex items-center gap-2"><i class="far fa-calendar-alt text-red-400 w-4"></i> Tanggal: 6 Januari 2026</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="belajar" class="py-20 md:py-24 px-4 md:px-6 relative w-full border-t border-slate-200 dark:border-white/5 bg-slate-100/80 dark:bg-slate-900/40 hw-accelerate">
+            <div class="absolute inset-0 bg-blue-100/50 dark:bg-blue-900/5 mix-blend-overlay"></div>
+            <div class="container mx-auto max-w-screen-xl relative z-10">
+                
+                <div class="text-center mb-10 md:mb-14 relative z-10 anti-maling" data-aos="fade-down">
+                    <div class="inline-flex items-center gap-2 bg-green-100 dark:bg-green-500/10 border border-green-200 dark:border-green-500/20 px-4 py-1.5 md:px-5 md:py-2 rounded-full mb-4 shadow-inner">
+                        <i class="fas fa-user-graduate text-green-600 dark:text-green-400 text-sm md:text-base"></i>
+                        <span class="text-green-700 dark:text-green-300 text-[10px] md:text-xs font-bold tracking-widest uppercase">Open Mentoring & Diskusi</span>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl lg:text-5xl font-black mb-4 text-slate-900 dark:text-white tracking-tight">Belajar Ngoding <br class="hidden sm:block"> <span class="text-transparent bg-clip-text bg-gradient-to-r from-green-500 to-blue-600 dark:from-green-400 dark:to-blue-500">Bareng Dari 0</span></h2>
+                    <p class="text-slate-600 dark:text-gray-400 text-xs md:text-sm lg:text-base max-w-2xl mx-auto leading-relaxed font-medium dark:font-light">
+                        Punya ketertarikan di dunia digital? Yuk, asah logika dan pahami teknologi bersama! Cek jadwal rutinan di bawah ini dan isi formulir pendaftarannya.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+                    
+                    <div class="lg:col-span-5 flex flex-col gap-6 anti-maling" data-aos="fade-right">
+                        <div class="glass p-6 md:p-8 rounded-2xl md:rounded-3xl border border-blue-200 dark:border-blue-500/20 shadow-[0_15px_40px_rgba(0,0,0,0.05)] dark:shadow-[0_15px_40px_rgba(0,0,0,0.3)] relative overflow-hidden group">
+                            <div class="absolute -right-10 -top-10 w-32 h-32 bg-blue-300/20 dark:bg-blue-500/10 rounded-full blur-2xl group-hover:bg-blue-400/30 dark:group-hover:bg-blue-500/20 transition-all duration-500"></div>
+                            <h3 class="text-xl md:text-2xl font-black text-slate-900 dark:text-white mb-5 flex items-center gap-3">
+                                <i class="fas fa-calendar-alt text-blue-500 dark:text-blue-400"></i> Jadwal Mini
+                            </h3>
+                            <div class="bg-white/80 dark:bg-slate-900/60 rounded-xl p-4 md:p-5 border border-slate-200 dark:border-white/5 flex items-center gap-4 hover:border-blue-300 dark:hover:border-blue-500/30 transition-colors duration-300 shadow-sm dark:shadow-none">
+                                <div class="w-12 h-12 md:w-14 md:h-14 rounded-lg bg-blue-50 dark:bg-blue-500/10 flex flex-col items-center justify-center text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-500/20 shadow-inner flex-shrink-0">
+                                    <span class="text-[10px] md:text-xs font-bold uppercase tracking-wider">MINGGU</span>
+                                </div>
+                                <div>
+                                    <p class="text-slate-800 dark:text-white font-bold text-sm md:text-base tracking-wide">Sesi Live & Diskusi</p>
+                                    <p class="text-blue-600 dark:text-blue-400 text-lg md:text-xl font-black tracking-tight mt-0.5"><i class="far fa-clock text-sm md:text-base mr-1"></i> 07:30 - 08:20 <span class="text-xs md:text-sm text-slate-500 dark:text-gray-500 font-medium">WIB</span></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass p-6 md:p-8 rounded-2xl md:rounded-3xl border border-green-200 dark:border-green-500/20 shadow-[0_15px_40px_rgba(0,0,0,0.05)] dark:shadow-[0_15px_40px_rgba(0,0,0,0.3)] relative overflow-hidden">
+                            <h3 class="text-lg md:text-xl font-black text-slate-900 dark:text-white mb-6 flex items-center gap-3">
+                                <i class="fas fa-list-ol text-green-500 dark:text-green-400"></i> Cara Bergabung
+                            </h3>
+                            <div class="relative space-y-6">
+                                <div class="flex gap-4 relative timeline-step group">
+                                    <div class="w-6 h-6 rounded-full bg-white dark:bg-slate-800 border-2 border-green-500 flex items-center justify-center flex-shrink-0 z-10 group-hover:scale-110 transition-transform shadow-[0_0_10px_rgba(34,197,94,0.3)]">
+                                        <span class="text-[10px] font-bold text-green-600 dark:text-green-400">1</span>
+                                    </div>
+                                    <div class="-mt-1">
+                                        <p class="text-sm md:text-base font-bold text-slate-800 dark:text-white group-hover:text-green-600 dark:group-hover:text-green-400 transition-colors">Buka Portofolio</p>
+                                        <p class="text-xs md:text-sm text-slate-600 dark:text-gray-400 mt-1 leading-relaxed font-medium dark:font-normal">Akses halaman web Bang Coding ini di HP atau Laptop kamu.</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-4 relative timeline-step group">
+                                    <div class="w-6 h-6 rounded-full bg-white dark:bg-slate-800 border-2 border-green-500 flex items-center justify-center flex-shrink-0 z-10 group-hover:scale-110 transition-transform shadow-[0_0_10px_rgba(34,197,94,0.3)]">
+                                        <span class="text-[10px] font-bold text-green-600 dark:text-green-400">2</span>
+                                    </div>
+                                    <div class="-mt-1">
+                                        <p class="text-sm md:text-base font-bold text-slate-800 dark:text-white group-hover:text-green-600 dark:group-hover:text-green-400 transition-colors">Buka Menu Navigasi</p>
+                                        <p class="text-xs md:text-sm text-slate-600 dark:text-gray-400 mt-1 leading-relaxed font-medium dark:font-normal">Pilih tombol menu garis 3 (<i class="fas fa-bars mx-1 text-slate-400 dark:text-gray-300"></i>) di pojok kanan atas (khusus pengguna HP).</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-4 relative timeline-step group">
+                                    <div class="w-6 h-6 rounded-full bg-white dark:bg-slate-800 border-2 border-green-500 flex items-center justify-center flex-shrink-0 z-10 group-hover:scale-110 transition-transform shadow-[0_0_10px_rgba(34,197,94,0.3)]">
+                                        <span class="text-[10px] font-bold text-green-600 dark:text-green-400">3</span>
+                                    </div>
+                                    <div class="-mt-1">
+                                        <p class="text-sm md:text-base font-bold text-slate-800 dark:text-white group-hover:text-green-600 dark:group-hover:text-green-400 transition-colors">Tekan "Diskusi via Meet"</p>
+                                        <p class="text-xs md:text-sm text-slate-600 dark:text-gray-400 mt-1 leading-relaxed font-medium dark:font-normal">Klik tombol <span class="bg-blue-100 dark:bg-blue-500/20 text-blue-700 dark:text-blue-300 px-1.5 py-0.5 rounded text-[10px] border border-blue-200 dark:border-blue-500/30 font-bold"><i class="fas fa-video mr-1"></i>Diskusi Meet</span> untuk diarahkan langsung ke ruangan *virtual*.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7" data-aos="fade-left" data-aos-delay="100">
+                        <div class="glass p-8 md:p-10 rounded-[2rem] md:rounded-[3rem] border border-slate-200 dark:border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.05)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.4)] relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-64 h-64 bg-green-300/20 dark:bg-green-500/10 blur-[80px] rounded-full pointer-events-none hw-accelerate"></div>
+                            
+                            <div class="mb-8 anti-maling">
+                                <h3 class="text-xl md:text-2xl font-black text-slate-900 dark:text-white mb-2">Form Pendaftaran Data</h3>
+                                <p class="text-xs md:text-sm text-slate-600 dark:text-gray-400 font-medium dark:font-light">Pilih minat kamu dan daftar sekarang! Data otomatis dikirim ke WhatsApp Bang Coding.</p>
+                            </div>
+
+                            <form id="waForm" class="relative z-10 space-y-5 md:space-y-6">
+                                <div>
+                                    <label class="block text-xs md:text-sm font-bold text-slate-700 dark:text-gray-300 mb-2 uppercase tracking-wider ml-1 anti-maling">Nama Lengkap</label>
+                                    <input type="text" id="waNama" required class="w-full bg-white dark:bg-slate-900/50 border border-slate-300 dark:border-white/10 rounded-xl md:rounded-2xl px-5 py-3.5 text-slate-900 dark:text-white text-sm md:text-base focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all placeholder-slate-400 dark:placeholder-gray-600 shadow-inner" placeholder="Masukkan nama lengkapmu...">
+                                </div>
+                                
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
+                                    <div>
+                                        <label class="block text-xs md:text-sm font-bold text-slate-700 dark:text-gray-300 mb-2 uppercase tracking-wider ml-1 anti-maling">Umur (Tahun)</label>
+                                        <input type="number" id="waUmur" required min="5" max="99" class="w-full bg-white dark:bg-slate-900/50 border border-slate-300 dark:border-white/10 rounded-xl md:rounded-2xl px-5 py-3.5 text-slate-900 dark:text-white text-sm md:text-base focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all placeholder-slate-400 dark:placeholder-gray-600 shadow-inner" placeholder="Contoh: 15">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs md:text-sm font-bold text-slate-700 dark:text-gray-300 mb-2 uppercase tracking-wider ml-1 anti-maling">Minat / Fokus Belajar</label>
+                                        <select id="waMinat" required class="w-full bg-white dark:bg-slate-900/50 border border-slate-300 dark:border-white/10 rounded-xl md:rounded-2xl px-5 py-3.5 text-slate-900 dark:text-white text-sm md:text-base focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all shadow-inner font-bold dark:font-medium cursor-pointer">
+                                            <option value="" disabled selected class="text-slate-400 dark:text-gray-500">Pilih minat kamu...</option>
+                                            <option value="ROBOTIC">🤖 ROBOTIC</option>
+                                            <option value="Computer Vision and Machine Learning">👁️ Computer Vision & Machine Learning</option>
+                                            <option value="Web Developer">🌐 Web Developer</option>
+                                            <option value="Game Developer">🎮 Game Developer</option>
+                                            <option value="AI">🧠 AI</option>
+                                            <option value="Basic Cyber Security">🛡️ Basic Cyber Security</option>
+                                            <option value="Lainnya">✨ Lainnya (Ketik Sendiri)</option>
+                                        </select>
+                                        
+                                        <div id="containerLainnya">
+                                            <input type="text" id="waMinatLainnya" class="w-full bg-white dark:bg-slate-900/50 border border-slate-300 dark:border-white/10 rounded-xl md:rounded-2xl px-5 py-3.5 text-slate-900 dark:text-white text-sm md:text-base focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all placeholder-slate-400 dark:placeholder-gray-500 shadow-inner font-bold dark:font-normal" placeholder="Tuliskan spesifik minat belajarmu...">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="w-full bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-400 hover:to-emerald-500 text-white py-4 rounded-xl md:rounded-2xl font-bold text-sm md:text-base uppercase tracking-wider flex justify-center items-center gap-3 mt-4 md:mt-6 transition-all duration-300 hover:shadow-[0_10px_25px_rgba(16,185,129,0.4)] hover:-translate-y-1 relative overflow-hidden group hw-accelerate anti-maling">
+                                    <span class="relative z-10 flex items-center gap-2">Daftar Via WhatsApp <i class="fab fa-whatsapp text-lg md:text-xl"></i></span>
+                                    <div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out z-0"></div>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <footer id="contact" class="pt-20 md:pt-24 pb-12 border-t border-slate-200 dark:border-white/10 bg-gradient-to-b from-transparent to-slate-100 dark:to-slate-900/95 relative overflow-hidden w-full hw-accelerate">
+            <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-2xl h-32 bg-blue-300/20 dark:bg-blue-500/10 blur-[80px] rounded-t-full -z-10 hw-accelerate"></div>
+
+            <div class="container mx-auto px-4 md:px-6 text-center w-full max-w-screen-xl">
+                <div data-aos="fade-up" class="anti-maling">
+                    <h2 class="text-3xl md:text-4xl lg:text-5xl font-black mb-4 md:mb-6 uppercase tracking-widest text-slate-900 dark:text-white">Mari <span class="text-gradient">Berkolaborasi</span></h2>
+                    <p class="text-slate-600 dark:text-gray-400 max-w-lg mx-auto mb-8 md:mb-12 text-xs md:text-sm lg:text-base leading-relaxed px-2 font-medium dark:font-light">Butuh eksekutor presisi untuk ide teknologi Anda? Mari jadwalkan diskusi <em>virtual face-to-face</em> bersama Bang Coding seputar pengembangan sistem, AI, maupun keamanan digital.</p>
+                    
+                    <div class="flex justify-center gap-4 md:gap-6 mb-12 md:mb-16">
+                        <a href="https://meet.google.com/txg-qaqt-cpa" target="_blank" rel="noopener noreferrer" class="group relative w-14 h-14 md:w-16 md:h-16 glass rounded-2xl flex items-center justify-center text-2xl md:text-3xl hover:bg-blue-600 hover:border-blue-600 hover:-translate-y-2 transition-all duration-500 overflow-hidden shadow-md dark:shadow-[0_10px_20px_rgba(0,0,0,0.2)] hover:shadow-[0_15px_30px_rgba(37,99,235,0.4)] hw-accelerate" title="Diskusi via Google Meet">
+                            <div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out"></div>
+                            <i class="fas fa-video relative z-10 text-blue-500 dark:text-gray-300 group-hover:text-white transition-colors duration-300"></i>
+                        </a>
+                        <a href="https://github.com/specialistai720-beep" target="_blank" rel="noopener noreferrer" class="group relative w-14 h-14 md:w-16 md:h-16 glass rounded-2xl flex items-center justify-center text-2xl md:text-3xl hover:bg-slate-800 hover:border-gray-700 hover:-translate-y-2 transition-all duration-500 overflow-hidden shadow-md dark:shadow-[0_10px_20px_rgba(0,0,0,0.2)] hover:shadow-[0_15px_30px_rgba(0,0,0,0.4)] hw-accelerate" title="GitHub Bang Coding">
+                            <div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out"></div>
+                            <i class="fab fa-github relative z-10 text-slate-800 dark:text-gray-300 group-hover:text-white transition-colors duration-300"></i>
+                        </a>
+                        <a href="https://www.tiktok.com/@robotikdancoding" target="_blank" rel="noopener noreferrer" class="group relative w-14 h-14 md:w-16 md:h-16 glass rounded-2xl flex items-center justify-center text-2xl md:text-3xl hover:bg-black hover:border-gray-700 hover:-translate-y-2 transition-all duration-500 overflow-hidden shadow-md dark:shadow-[0_10px_20px_rgba(0,0,0,0.2)] hover:shadow-[0_15px_30px_rgba(0,0,0,0.4)] hw-accelerate" title="TikTok Bang Coding">
+                            <div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out"></div>
+                            <i class="fab fa-tiktok relative z-10 text-slate-800 dark:text-gray-300 group-hover:text-white transition-colors duration-300"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/tomyadistasanjaya?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noopener noreferrer" class="group relative w-14 h-14 md:w-16 md:h-16 glass rounded-2xl flex items-center justify-center text-2xl md:text-3xl hover:bg-[#0077b5] hover:border-[#0077b5] hover:-translate-y-2 transition-all duration-500 overflow-hidden shadow-md dark:shadow-[0_10px_20px_rgba(0,0,0,0.2)] hover:shadow-[0_15px_30px_rgba(0,119,181,0.4)] hw-accelerate" title="LinkedIn Bang Coding">
+                            <div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out"></div>
+                            <i class="fab fa-linkedin-in relative z-10 text-slate-800 dark:text-gray-300 group-hover:text-white transition-colors duration-300"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="pt-8 border-t border-slate-200 dark:border-white/10 flex flex-col justify-center items-center gap-6 w-full relative">
+                    <div class="flex flex-col items-center gap-3 text-center w-full anti-maling">
+                        <p class="text-slate-800 dark:text-slate-300 text-xs md:text-sm font-bold tracking-wide flex flex-col md:flex-row items-center justify-center gap-1 md:gap-2">
+                            <span><i class="fas fa-code text-blue-500 mr-1"></i> Crafted & Designed Exclusively by</span>
+                            <span class="text-blue-600 dark:text-blue-400 font-black text-sm md:text-base mt-1 md:mt-0">Tomy Adista Sanjaya (Bang Coding).</span>
+                        </p>
+                        <p class="text-slate-500 dark:text-gray-400 text-[9px] md:text-[11px] font-bold uppercase tracking-widest bg-slate-200/80 dark:bg-white/5 px-4 py-1.5 rounded-full border border-slate-300 dark:border-white/10 shadow-inner">
+                            © 2026 All Rights Reserved. Dilarang menyalin tanpa izin.
+                        </p>
+                    </div>
+
+                    <div class="absolute right-0 bottom-0 text-slate-500 dark:text-gray-500 text-[10px] md:text-sm hidden md:block">
+                        <a href="#home" class="hover:text-blue-500 dark:hover:text-blue-400 transition-colors duration-300 flex items-center gap-2 group font-bold dark:font-semibold hw-accelerate anti-maling">
+                            Ke Atas 
+                            <span class="w-5 h-5 md:w-8 md:h-8 rounded-full bg-slate-200 dark:bg-white/5 flex items-center justify-center group-hover:bg-blue-100 dark:group-hover:bg-blue-500/20 group-hover:-translate-y-1 transition-all">
+                                <i class="fas fa-chevron-up text-[10px] md:text-xs text-slate-600 dark:text-white"></i>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </div> 
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Mencegah Klik Kanan (Anti-Copas Sederhana)
+        document.addEventListener('contextmenu', event => event.preventDefault());
+
+        // Logika Tema Gelap / Terang (Light & Dark Mode)
+        const themeToggleBtn = document.getElementById('themeToggle');
+        const html = document.documentElement;
+
+        if (localStorage.theme === 'light' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: light)').matches)) {
+            html.classList.remove('dark');
+        } else {
+            html.classList.add('dark');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            html.classList.toggle('dark');
+            if (html.classList.contains('dark')) {
+                localStorage.theme = 'dark';
+            } else {
+                localStorage.theme = 'light';
+            }
+        });
+
+        // Fitur Suara Asisten Virtual
+        function playVirtualAssistant() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const pesanAsisten = "Halo! Saya asisten virtual Bang Tomy. Senang bertemu denganmu. Nice to meet you! Silahkan jelajahi ruang kerja digital kami.";
+                const ucapan = new SpeechSynthesisUtterance(pesanAsisten);
+                ucapan.lang = 'id-ID';
+                ucapan.rate = 0.95; 
+                ucapan.pitch = 1.1; 
+
+                const voices = window.speechSynthesis.getVoices();
+                const indoVoice = voices.find(v => v.lang.includes('id') || v.lang.includes('ID'));
+                if (indoVoice) ucapan.voice = indoVoice;
+
+                window.speechSynthesis.speak(ucapan);
+            }
+        }
+
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.onvoiceschanged = function() {
+                window.speechSynthesis.getVoices();
+            };
+        }
+
+        // Animasi Loading & Tombol Masuk
+        window.addEventListener('load', () => {
+            const spinner = document.getElementById('loader-spinner');
+            const enterWrapper = document.getElementById('enter-wrapper');
+            const loadingScreen = document.getElementById('loading');
+            const btnEnter = document.getElementById('btnEnter');
+
+            setTimeout(() => {
+                spinner.classList.add('opacity-0', 'scale-90');
+                setTimeout(() => {
+                    spinner.classList.add('hidden');
+                    enterWrapper.classList.remove('hidden');
+                    setTimeout(() => {
+                        enterWrapper.classList.remove('opacity-0', 'translate-y-4');
+                        enterWrapper.classList.add('opacity-100', 'translate-y-0');
+                    }, 50);
+                }, 500);
+            }, 1000);
+
+            btnEnter.addEventListener('click', () => {
+                playVirtualAssistant(); 
+                loadingScreen.style.opacity = '0';
+                setTimeout(() => {
+                    loadingScreen.style.visibility = 'hidden';
+                    loadingScreen.style.display = 'none';
+                    
+                    AOS.init({ 
+                        duration: 750, 
+                        easing: 'ease-out-cubic',
+                        once: true, 
+                        offset: 40,
+                        throttleDelay: 99, 
+                        disable: false 
+                    });
+                }, 800);
+            });
+        });
+
+        // Mobile Menu Logic
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        const icon = menuBtn.querySelector('i');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+            if(mobileMenu.classList.contains('active')){
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                if(!link.hasAttribute('target')) {
+                    mobileMenu.classList.remove('active');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+        });
+
+        // Typewriter Effect
+        const typedTextSpan = document.getElementById("typed-text");
+        const textArray = ["Julukan: Bang Coding", "Edukator Teknologi", "Spesialis Robotika & AI", "Tech Enthusiast"];
+        const typingDelay = 100;
+        const erasingDelay = 40;
+        const newTextDelay = 2000;
+        let textArrayIndex = 0;
+        let charIndex = 0;
+
+        function type() {
+            if (!typedTextSpan) return;
+            if (charIndex < textArray[textArrayIndex].length) {
+                typedTextSpan.textContent += textArray[textArrayIndex].charAt(charIndex);
+                charIndex++;
+                setTimeout(type, typingDelay);
+            } else {
+                setTimeout(erase, newTextDelay);
+            }
+        }
+
+        function erase() {
+            if (!typedTextSpan) return;
+            if (charIndex > 0) {
+                typedTextSpan.textContent = textArray[textArrayIndex].substring(0, charIndex - 1);
+                charIndex--;
+                setTimeout(erase, erasingDelay);
+            } else {
+                textArrayIndex++;
+                if (textArrayIndex >= textArray.length) textArrayIndex = 0;
+                setTimeout(type, typingDelay + 500);
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            if(textArray.length) setTimeout(type, newTextDelay + 250);
+        });
+
+        // Premium Navbar Blur (Optimasi scroll pakai rAF)
+        const navbar = document.getElementById("navbar");
+        let isScrolling = false;
+
+        window.addEventListener("scroll", () => {
+            if (!isScrolling) {
+                window.requestAnimationFrame(() => {
+                    if(window.scrollY > 50) {
+                        navbar.classList.add('shadow-lg', 'bg-white/90', 'dark:bg-slate-900/90', 'backdrop-blur-xl');
+                        navbar.classList.remove('border-black/5', 'dark:border-white/5');
+                        navbar.classList.add('border-black/10', 'dark:border-white/10');
+                    } else {
+                        navbar.classList.remove('shadow-lg', 'bg-white/90', 'dark:bg-slate-900/90', 'backdrop-blur-xl', 'border-black/10', 'dark:border-white/10');
+                        navbar.classList.add('border-black/5', 'dark:border-white/5');
+                    }
+                    isScrolling = false;
+                });
+                isScrolling = true;
+            }
+        });
+
+        // Scroll Spy yang dioptimasi
+        const sections = document.querySelectorAll("section");
+        const navLinks = document.querySelectorAll(".nav-link");
+        
+        window.addEventListener("scroll", () => {
+            let current = "";
+            sections.forEach((section) => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= (sectionTop - 300)) { 
+                    current = section.getAttribute("id");
+                }
+            });
+
+            navLinks.forEach((link) => {
+                link.classList.remove("active");
+                if (link.getAttribute("href").includes(current)) {
+                    link.classList.add("active");
+                }
+            });
+        }, { passive: true });
+
+        // Form Logic & Dinamis "Lainnya"
+        const selectMinat = document.getElementById('waMinat');
+        const containerLainnya = document.getElementById('containerLainnya');
+        const inputLainnya = document.getElementById('waMinatLainnya');
+
+        if(selectMinat) {
+            selectMinat.addEventListener('change', function() {
+                if (this.value === 'Lainnya') {
+                    containerLainnya.classList.add('show');
+                    inputLainnya.setAttribute('required', 'true');
+                    inputLainnya.focus();
+                } else {
+                    containerLainnya.classList.remove('show');
+                    inputLainnya.removeAttribute('required');
+                    inputLainnya.value = ''; 
+                }
+            });
+        }
+
+        // WhatsApp Form Submit
+        const waForm = document.getElementById('waForm');
+        if(waForm) {
+            waForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const nama = document.getElementById('waNama').value;
+                const umur = document.getElementById('waUmur').value;
+                let minat = document.getElementById('waMinat').value;
+
+                if (minat === 'Lainnya') {
+                    minat = document.getElementById('waMinatLainnya').value;
+                }
+
+                const noWA = "628155059122";
+                const pesan = `Halo Bang Coding! 🚀\n\nSaya tertarik untuk gabung sesi belajar bareng dari 0. Berikut adalah data diri saya:\n\n👤 *Nama Lengkap:* ${nama}\n🎂 *Umur:* ${umur} Tahun\n🎯 *Fokus/Minat:* ${minat}\n\nMohon info selanjutnya ya bang. Terima kasih! 🙏`;
+
+                const urlWA = `https://wa.me/${noWA}?text=${encodeURIComponent(pesan)}`;
+                window.open(urlWA, '_blank');
+            });
+        }
+    </script>
+</body>
+</html>
